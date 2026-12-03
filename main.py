@@ -1,6 +1,9 @@
 import json,os,re
-i=os.listdir('/input')[0]
-d=json.load(open('/input/'+i))
+G=os.getenv
+I=G('MAKEFUN_INPUT_DIR','/input')
+O=G('MAKEFUN_OUTPUT_DIR','/output')
+i=os.listdir(I)[0]
+d=json.load(open(I+'/'+i))
 n,m,h,s=d.values()
 W=lambda x:re.findall(r'[^\W_]+',x)
 v={w.lower()for w in W(s)if len(w)>2}
@@ -19,4 +22,4 @@ for x in W(s):
 a=f"Oh {n}, {w}!"
 if r:a+=f" I remember {', '.join(r)}."
 a+=' tell me more.'
-json.dump({'reply':a,'remember':g},open('/output/'+i[:-2]+'out','w'))
+json.dump({'reply':a,'remember':g},open(O+'/'+i[:-2]+'out','w'))
